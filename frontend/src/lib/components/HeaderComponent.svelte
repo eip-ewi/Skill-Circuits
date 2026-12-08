@@ -233,7 +233,7 @@
         left: 50%;
         position: fixed;
         translate: -50% 0;
-        z-index: 100;
+        z-index: var(--header-layer);
     }
 
     .header {

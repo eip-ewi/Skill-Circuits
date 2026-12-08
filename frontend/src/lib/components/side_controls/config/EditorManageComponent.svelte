@@ -122,7 +122,7 @@
         top: 100%;
         transform-origin: top;
         transition: transform 150ms ease-in-out;
-        z-index: 999;
+        z-index: var(--local-overlay-layer);
     }
     .add-editor:where(:not(:focus-within), [aria-expanded="false"]) .results {
         transform: scaleY(0);

@@ -93,7 +93,7 @@
         flex-direction: row;
         align-items: center;
         gap: 0.6em;
-        z-index: 1;
+        z-index: var(--circuit-control-layer);
     }
 
     .focus-mode-buttons[data-placement="right"] {

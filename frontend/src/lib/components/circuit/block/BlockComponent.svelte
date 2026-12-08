@@ -329,7 +329,7 @@
             filter ease-in-out 150ms,
             box-shadow ease-in-out 150ms;
         /* Must be above SVG lines */
-        z-index: 2;
+        z-index: var(--circuit-content-layer);
     }
 
     .block[data-wiggle="true"] {
@@ -378,7 +378,7 @@
         position: fixed;
         bottom: 2rem;
         right: 2rem;
-        z-index: 99;
+        z-index: var(--side-control-layer);
     }
 
     .surface {

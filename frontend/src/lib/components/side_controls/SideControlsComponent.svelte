@@ -185,7 +185,7 @@
         top: 2em;
         right: 0;
         transform-origin: right;
-        z-index: 90;
+        z-index: var(--side-control-layer);
     }
 
     .surface {

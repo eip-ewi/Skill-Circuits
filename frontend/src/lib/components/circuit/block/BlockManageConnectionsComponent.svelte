@@ -169,6 +169,6 @@
         transform-origin: center;
         translate: -50% -50%;
         /* Must be above blocks */
-        z-index: 3;
+        z-index: var(--circuit-control-layer);
     }
 </style>

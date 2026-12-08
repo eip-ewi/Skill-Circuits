@@ -30,7 +30,7 @@
         overflow: visible;
         width: 100%;
         /* Must be >= 1 for lines to be interactable */
-        z-index: 1;
+        z-index: var(--connection-layer);
     }
 
     svg[data-interactible="false"] {
