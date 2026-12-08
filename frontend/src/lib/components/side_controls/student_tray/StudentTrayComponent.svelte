@@ -47,6 +47,7 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
     class="scrollable glass side panel"
+    inert={!open}
     aria-expanded={open}
     ondragenter={dragEnter}
     ondragover={dragOver}

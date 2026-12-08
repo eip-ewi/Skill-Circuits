@@ -61,6 +61,7 @@
     <div
         class="scrollable glass panel"
         aria-expanded={open}
+        inert={!open}
         ondragenter={dragEnter}
         ondragover={dragOver}
         ondragleave={dragLeave}

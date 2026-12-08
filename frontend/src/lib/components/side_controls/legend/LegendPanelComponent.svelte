@@ -9,7 +9,7 @@
     }));
 </script>
 
-<div class="scrollable glass panel" aria-expanded={open}>
+<div class="scrollable glass panel" inert={!open} aria-expanded={open}>
     <div class="heading">
         <h2>Task symbols</h2>
         <div class="controls">

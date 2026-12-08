@@ -12,7 +12,11 @@
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="scrollable glass panel" aria-expanded={open} ondragleave={() => (open = false)}>
+<div
+    class="scrollable glass panel"
+    inert={!open}
+    aria-expanded={open}
+    ondragleave={() => (open = false)}>
     <div class="heading">
         <h2>Bookmarks</h2>
         <div class="controls">
