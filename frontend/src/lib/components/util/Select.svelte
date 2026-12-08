@@ -13,6 +13,7 @@
     let { button, children, onchange, multiple = false, ...properties }: Properties = $props();
 
     let select: HTMLSelectElement;
+    let optionsPanel: HTMLDivElement;
     let element: HTMLElement;
 
     let options: { html: string; value: string }[] = $state([]);
@@ -22,6 +23,7 @@
     let focusedIndex: number | undefined = $state();
 
     let enableOpenOnFocus: boolean = true;
+    let closeTimeout: ReturnType<typeof setTimeout> | undefined;
 
     onMount(() => {
         selected = Array.from(select.options)
@@ -34,6 +36,8 @@
         if (onchange !== undefined) {
             select.addEventListener("change", onchange);
         }
+
+        return () => clearTimeout(closeTimeout);
     });
 
     $effect(() => {
@@ -107,11 +111,20 @@
     }
 
     function openDropdown() {
+        clearTimeout(closeTimeout);
+        optionsPanel.showPopover();
         open = true;
         focusedIndex = selected.length === 0 ? 0 : Math.min(...selected);
     }
 
+    function hidePopover() {
+        clearTimeout(closeTimeout);
+        // Keep the popover above other elements during the closing transition.
+        closeTimeout = setTimeout(() => optionsPanel.hidePopover(), 150);
+    }
+
     function closeDropdown() {
+        hidePopover();
         open = false;
         focusedIndex = undefined;
         enableOpenOnFocus = false;
@@ -121,6 +134,7 @@
     function requestClose() {
         setTimeout(() => {
             if (document.activeElement?.closest(".select") !== element) {
+                hidePopover();
                 open = false;
                 focusedIndex = undefined;
             }
@@ -194,7 +208,7 @@
         {@render button(click, focus, blur)}
     {/if}
 
-    <div class="scrollable glass options" tabindex="-1">
+    <div bind:this={optionsPanel} class="scrollable glass options" popover="manual" tabindex="-1">
         {#each options as option, i (i)}
             <button
                 tabindex="-1"
@@ -220,7 +234,8 @@
 
     .select {
         display: grid;
-        position: relative;
+        anchor-name: --select-anchor;
+        anchor-scope: --select-anchor;
     }
 
     .button {
@@ -242,16 +257,19 @@
         border-radius: var(--option-border-radius);
         display: grid;
         gap: 0.5em;
-        min-width: 100%;
         max-height: 24em;
         overflow-y: auto;
         padding: 0.5em 0.5em;
-        position: absolute;
         overscroll-behavior: contain;
-        top: 100%;
         transform-origin: top;
         transition: transform 150ms ease-in-out;
-        z-index: 999;
+
+        position: fixed;
+        position-anchor: --select-anchor;
+        top: anchor(bottom);
+        left: anchor(left);
+
+        min-width: anchor-size(width);
     }
     .select[aria-expanded="false"] .options {
         transform: scaleY(0);

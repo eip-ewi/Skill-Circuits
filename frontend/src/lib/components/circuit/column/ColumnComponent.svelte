@@ -124,7 +124,7 @@
         left: 50%;
         pointer-events: auto;
         transform: translateX(-50%);
-        z-index: 1;
+        z-index: var(--circuit-control-layer);
     }
     .button-wrapper:hover {
         transform: translateX(-50%) scale(1.2);
@@ -139,7 +139,7 @@
         position: absolute;
         opacity: 0;
         pointer-events: none;
-        z-index: 99;
+        z-index: var(--circuit-feedback-layer);
         transition:
             opacity 0.5s ease-in-out,
             background-color 0.5s ease-in-out,

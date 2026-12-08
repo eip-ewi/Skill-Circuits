@@ -37,6 +37,6 @@
         top: -0.5em;
         transform-origin: bottom left;
         /* Must be above blocks */
-        z-index: 3;
+        z-index: var(--circuit-control-layer);
     }
 </style>

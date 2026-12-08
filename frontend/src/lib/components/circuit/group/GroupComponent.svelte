@@ -92,7 +92,7 @@
         margin: -2em -2em;
         position: relative;
         /*Justification: non iteractable should be lower than the SVG lines*/
-        z-index: -2;
+        z-index: var(--circuit-background-layer);
     }
 
     .outer-corners {
@@ -102,7 +102,7 @@
         top: calc(-1 * 100% - 2px - 2em);
         left: calc(-2em);
         /*Justification: non iteractable should be lower than the SVG lines*/
-        z-index: -1;
+        z-index: var(--circuit-background-detail-layer);
     }
 
     .name {
@@ -113,7 +113,7 @@
         left: -1em;
         position: absolute;
         text-wrap: nowrap;
-        z-index: 1;
+        z-index: var(--circuit-content-layer);
     }
 
     .group[data-connect-top="false"][data-connect-right="false"] {

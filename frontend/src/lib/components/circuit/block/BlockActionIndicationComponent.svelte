@@ -109,7 +109,7 @@
         translate: -50% 0;
         white-space: nowrap;
         /* Must be above blocks */
-        z-index: 3;
+        z-index: var(--circuit-control-layer);
     }
 
     .rotated {

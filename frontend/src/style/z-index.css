@@ -1,0 +1,43 @@
+/*
+ * Keep in mind, values are compared within the same stacking context
+ * If you want the element to be guaranteed displayed above all else use a dialog or popover
+ * The browser also handles expected behaviour such as closing on 'Esc' etc. that way
+ */
+:root {
+    /* Group fills stay behind connections and circuit content. */
+    --circuit-background-layer: -2;
+
+    /* Corner masks must used for connecting group tiles. */
+    --circuit-background-detail-layer: -1;
+
+    /* Connections are interactive but below circuit elements. */
+    --connection-layer: 1;
+
+    /* Blocks, checkpoints, group labels and separator anchors cover connections. */
+    --circuit-content-layer: 2;
+
+    /* Block and column controls, bookmarks and action labels cover circuit content. */
+    --circuit-control-layer: 3;
+
+    /* Column drag/removal highlights cover the circuit as a whole. */
+    --circuit-feedback-layer: 4;
+
+    /*
+     - Tray buttons
+     - Go to skill
+     - Expanded dialogs
+      */
+    --side-control-layer: 90;
+
+    /* Open panel and tray covering floating controls. */
+    --side-panel-layer: 91;
+
+    /* The header should never be behind anything. */
+    --header-layer: 100;
+
+    /*
+     * Local ordering
+     */
+    --surface-background-layer: -1;
+    --local-overlay-layer: 1;
+}

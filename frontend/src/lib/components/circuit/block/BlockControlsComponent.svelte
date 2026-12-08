@@ -144,7 +144,7 @@
         transform-origin: left;
         translate: 100% -50%;
         /* Must be above blocks */
-        z-index: 3;
+        z-index: var(--circuit-control-layer);
     }
 
     .controls[data-side="left"] {

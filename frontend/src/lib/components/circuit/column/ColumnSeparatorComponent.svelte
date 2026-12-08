@@ -52,7 +52,7 @@
         pointer-events: none;
         width: 0;
         /* Must be above the SVG lines */
-        z-index: 2;
+        z-index: var(--circuit-content-layer);
     }
 
     .separator-anchor[data-edge="start"] {
@@ -76,7 +76,6 @@
 
         /* There are buttons underneath it sometimes when you expand blocks. */
         pointer-events: none;
-        z-index: 99;
     }
 
     .line-glass {
@@ -94,7 +93,6 @@
         justify-content: center;
         pointer-events: auto;
         transform: translateX(-50%);
-        z-index: 1;
     }
 
     .button-wrapper:hover {

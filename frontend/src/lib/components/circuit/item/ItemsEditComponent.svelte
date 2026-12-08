@@ -180,7 +180,7 @@
         position: absolute;
         pointer-events: none;
         width: calc(100% + 0.5em);
-        z-index: 1;
+        z-index: var(--local-overlay-layer);
     }
 
     .pre.drop-indicator {

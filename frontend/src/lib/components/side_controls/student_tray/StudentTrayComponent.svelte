@@ -101,7 +101,7 @@
         overflow-y: auto;
         overscroll-behavior: contain;
         transition: transform ease-in-out 150ms;
-        z-index: 91;
+        z-index: var(--side-panel-layer);
     }
 
     .panel[aria-expanded="false"] {

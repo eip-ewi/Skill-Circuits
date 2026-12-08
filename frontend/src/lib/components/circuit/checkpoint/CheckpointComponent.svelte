@@ -168,7 +168,7 @@
         position: relative;
         transform: translateY(calc(100% + 1em));
         /* Must be above SVG lines */
-        z-index: 2;
+        z-index: var(--circuit-content-layer);
     }
 
     .checkpoint[data-focused="false"] {
@@ -239,6 +239,9 @@
     }
 
     .time-row {
+        grid-column: 2;
+        grid-row: 2;
+        margin-left: 1em;
         display: flex;
         align-items: center;
         gap: 0.3em;

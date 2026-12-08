@@ -47,7 +47,7 @@
         right: 0;
         top: 2em;
         transform-origin: right;
-        z-index: 92;
+        z-index: var(--side-control-layer);
     }
 
     .dialog-controls .surface {
